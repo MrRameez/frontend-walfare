@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PlusCircle } from 'lucide-react';
@@ -51,6 +52,7 @@ export default function DonorOverviewPage() {
             Monitor your food listings, incoming requests, and completed handoffs.
           </p>
         </div>
+
         <Link
           to="/donor/create"
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-[#166534] hover:bg-[#14532D] rounded-lg transition-colors whitespace-nowrap shrink-0"
@@ -75,11 +77,14 @@ export default function DonorOverviewPage() {
         {/* Recent Donations */}
         <section className="bg-white rounded-xl border border-[#E2E8E4] overflow-hidden">
           <div className="px-5 py-4 border-b border-[#E2E8E4] flex items-center justify-between">
-            <h2 className="text-base font-semibold text-[#1F2937]">Recent donations</h2>
+            <h2 className="text-base font-semibold text-[#1F2937]">
+              Recent donations
+            </h2>
             <Link to="/donor/donations" className="text-xs font-semibold text-[#166534] hover:underline">
               View all
             </Link>
           </div>
+
           {recentDonations.length === 0 ? (
             <div className="p-8 text-center text-sm text-[#6B7280]">
               You have not published any food donations yet.
@@ -89,7 +94,9 @@ export default function DonorOverviewPage() {
               {recentDonations.map((d) => (
                 <div key={d._id} className="px-5 py-3.5 flex items-center justify-between gap-4">
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-[#1F2937] truncate">{d.title}</p>
+                    <p className="text-sm font-medium text-[#1F2937] truncate">
+                      {d.title}
+                    </p>
                     <p className="text-xs text-[#6B7280] mt-0.5 tabular-nums">
                       {d.category} · {d.quantity} {d.unit} · {d.city}
                     </p>
@@ -106,11 +113,14 @@ export default function DonorOverviewPage() {
         {/* Recent Requests */}
         <section className="bg-white rounded-xl border border-[#E2E8E4] overflow-hidden">
           <div className="px-5 py-4 border-b border-[#E2E8E4] flex items-center justify-between">
-            <h2 className="text-base font-semibold text-[#1F2937]">Recent incoming requests</h2>
+            <h2 className="text-base font-semibold text-[#1F2937]">
+              Recent incoming requests
+            </h2>
             <Link to="/donor/requests" className="text-xs font-semibold text-[#166534] hover:underline">
               Manage all
             </Link>
           </div>
+
           {recentRequests.length === 0 ? (
             <div className="p-8 text-center text-sm text-[#6B7280]">
               No incoming requests yet.
@@ -121,7 +131,7 @@ export default function DonorOverviewPage() {
                 <div key={r._id} className="px-5 py-3.5 flex items-center justify-between gap-4">
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-[#1F2937] truncate">
-                      {r.receiver?.organizationName || r.receiver?.fullName || 'Receiver'}
+                      {r.receiver?.organizationName || r.receiver?.name || 'Receiver'}
                     </p>
                     <p className="text-xs text-[#6B7280] mt-0.5 truncate tabular-nums">
                       {r.donation?.title || 'Donation'} · {r.requestedQuantity} {r.donation?.unit || ''} · {formatDate(r.createdAt)}

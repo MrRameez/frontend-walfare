@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useState } from 'react';
 import { Star, X } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -63,6 +64,7 @@ export default function ReceiverRequestsPage() {
       toast.error('Please write a short review comment (at least 5 characters).');
       return;
     }
+
     setSubmittingReview(true);
     try {
       await receiverService.submitReview({
@@ -115,22 +117,26 @@ export default function ReceiverRequestsPage() {
                     <span aria-hidden="true">·</span>
                     <span className="tabular-nums">{formatDateTime(r.createdAt)}</span>
                   </div>
+
                   <h2 className="text-base font-semibold text-[#1F2937]">
                     {r.donation?.title || 'Donation Listing'}
                   </h2>
+
                   <p className="text-sm text-[#4B5563]">
                     Donor:{' '}
                     <span className="font-medium text-[#1F2937]">
-                      {r.donor?.organizationName || r.donor?.fullName || 'Verified Donor'}
+                      {r.donor?.organizationName || r.donor?.name || 'Verified Donor'}
                     </span>
                     {r.donation?.city ? ` · ${r.donation.city}` : ''}
                   </p>
+
                   <p className="text-sm text-[#4B5563] tabular-nums">
                     Requested quantity:{' '}
                     <span className="font-semibold text-[#1F2937]">
                       {r.requestedQuantity} {r.donation?.unit || ''}
                     </span>
                   </p>
+
                   {r.hasReviewed && r.review && (
                     <p className="text-xs text-[#166534] pt-1">
                       Reviewed ({r.review.rating}/5 stars)
@@ -148,6 +154,7 @@ export default function ReceiverRequestsPage() {
                       Cancel Request
                     </button>
                   )}
+
                   {r.status === 'completed' && !r.hasReviewed && (
                     <button
                       type="button"
@@ -193,8 +200,11 @@ export default function ReceiverRequestsPage() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="text-lg font-semibold text-[#1F2937]">Leave a review</h2>
-                <p className="text-xs text-[#6B7280] mt-0.5">{reviewTarget.donation?.title}</p>
+                <p className="text-xs text-[#6B7280] mt-0.5">
+                  {reviewTarget.donation?.title}
+                </p>
               </div>
+
               <button
                 type="button"
                 onClick={() => setReviewTarget(null)}
@@ -207,7 +217,9 @@ export default function ReceiverRequestsPage() {
 
             <form onSubmit={handleSubmitReview} className="mt-5 space-y-4">
               <div>
-                <span className="block text-sm font-medium text-[#1F2937] mb-2">Rating</span>
+                <span className="block text-sm font-medium text-[#1F2937] mb-2">
+                  Rating
+                </span>
                 <div className="flex items-center gap-1.5">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
@@ -219,17 +231,24 @@ export default function ReceiverRequestsPage() {
                     >
                       <Star
                         className={`w-6 h-6 ${
-                          star <= rating ? 'fill-[#10B981] text-[#10B981]' : 'text-gray-300'
+                          star <= rating
+                            ? 'fill-[#10B981] text-[#10B981]'
+                            : 'text-gray-300'
                         }`}
                       />
                     </button>
                   ))}
-                  <span className="ml-2 text-xs text-[#6B7280] tabular-nums">{rating}/5</span>
+                  <span className="ml-2 text-xs text-[#6B7280] tabular-nums">
+                    {rating}/5
+                  </span>
                 </div>
               </div>
 
               <div>
-                <label htmlFor="rev-comment" className="block text-sm font-medium text-[#1F2937] mb-1.5">
+                <label
+                  htmlFor="rev-comment"
+                  className="block text-sm font-medium text-[#1F2937] mb-1.5"
+                >
                   Comment
                 </label>
                 <textarea

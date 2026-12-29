@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { adminService } from '../../services/appServices.js';
@@ -46,7 +47,10 @@ export default function AdminDonationsPage() {
       </div>
 
       {donations.length === 0 ? (
-        <EmptyState title="No donations found" description="No donation listings exist in the system yet." />
+        <EmptyState
+          title="No donations found"
+          description="No donation listings exist in the system yet."
+        />
       ) : (
         <div className="bg-white rounded-xl border border-[#E2E8E4] overflow-hidden">
           <div className="overflow-x-auto">
@@ -66,18 +70,25 @@ export default function AdminDonationsPage() {
                 {donations.map((d) => (
                   <tr key={d._id} className="hover:bg-[#FAFCFB]">
                     <td className="py-3 px-4 font-medium text-[#1F2937]">
-                      <Link to={`/donations/${d._id}`} className="hover:text-[#166534] hover:underline">
+                      <Link
+                        to={`/donations/${d._id}`}
+                        className="hover:text-[#166534] hover:underline"
+                      >
                         {d.title}
                       </Link>
                     </td>
                     <td className="py-3 px-4 text-[#4B5563]">
-                      {d.organizationName || d.donorName || '—'}
+                      {d.donor?.organizationName || d.donor?.name || d.organizationName || '—'}
                     </td>
-                    <td className="py-3 px-4 text-[#4B5563] whitespace-nowrap">{d.category}</td>
+                    <td className="py-3 px-4 text-[#4B5563] whitespace-nowrap">
+                      {d.category}
+                    </td>
                     <td className="py-3 px-4 text-right tabular-nums text-[#1F2937] whitespace-nowrap">
                       {d.quantity} {d.unit}
                     </td>
-                    <td className="py-3 px-4 text-[#4B5563] whitespace-nowrap">{d.city}</td>
+                    <td className="py-3 px-4 text-[#4B5563] whitespace-nowrap">
+                      {d.city}
+                    </td>
                     <td className="py-3 px-4 text-[#6B7280] tabular-nums whitespace-nowrap">
                       {formatDateTime(d.pickupDeadline)}
                     </td>

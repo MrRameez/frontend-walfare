@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
@@ -34,6 +35,7 @@ function getNavItems(role) {
       { to: '/profile', label: 'Profile & Security', icon: UserCircle },
     ];
   }
+
   if (role === 'receiver') {
     return [
       { to: '/receiver', label: 'Overview', icon: LayoutDashboard, end: true },
@@ -44,6 +46,7 @@ function getNavItems(role) {
       { to: '/profile', label: 'Profile & Security', icon: UserCircle },
     ];
   }
+
   return [
     { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
     { to: '/admin/users', label: 'User Management', icon: Users },
@@ -58,15 +61,23 @@ function getNavItems(role) {
 export default function DashboardLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const navItems = getNavItems(user?.role);
 
   const handleLogout = async () => {
-    await logout();
-    toast.success('Signed out successfully');
-    navigate('/login');
+    try {
+      await logout();
+      toast.success('Signed out successfully');
+      navigate('/login');
+    } catch (err) {
+      toast.error('Could not sign out. Please try again.');
+    }
   };
+
+  const displayName = user?.name || 'User';
+  const displayInitials = displayName.slice(0, 2).toUpperCase();
 
   const sidebarContent = (
     <div className="flex flex-col h-full bg-white border-r border-[#E2E8E4]">
@@ -77,6 +88,7 @@ export default function DashboardLayout() {
         >
           FoodBridge AI
         </Link>
+
         <button
           type="button"
           onClick={() => setSidebarOpen(false)}
@@ -87,9 +99,13 @@ export default function DashboardLayout() {
         </button>
       </div>
 
-      <nav className="flex-1 px-3 py-5 space-y-1 overflow-y-auto" aria-label="Dashboard navigation">
+      <nav
+        className="flex-1 px-3 py-5 space-y-1 overflow-y-auto"
+        aria-label="Dashboard navigation"
+      >
         {navItems.map((item) => {
           const Icon = item.icon;
+
           return (
             <NavLink
               key={item.to}
@@ -120,6 +136,7 @@ export default function DashboardLayout() {
           <Home className="w-4 h-4 shrink-0" />
           <span>Public Website</span>
         </Link>
+
         <button
           type="button"
           onClick={handleLogout}
@@ -143,7 +160,10 @@ export default function DashboardLayout() {
           className="fixed inset-0 z-40 lg:hidden bg-black/40"
           onClick={() => setSidebarOpen(false)}
         >
-          <aside className="w-72 max-w-[85vw] h-full" onClick={(e) => e.stopPropagation()}>
+          <aside
+            className="w-72 max-w-[85vw] h-full"
+            onClick={(e) => e.stopPropagation()}
+          >
             {sidebarContent}
           </aside>
         </div>
@@ -160,6 +180,7 @@ export default function DashboardLayout() {
             >
               <Menu className="w-5 h-5" />
             </button>
+
             <div className="min-w-0">
               <p className="text-sm font-semibold text-[#1F2937] truncate">
                 {formatStatusLabel(user?.role)} Workspace
@@ -169,19 +190,24 @@ export default function DashboardLayout() {
 
           <div className="flex items-center gap-3 shrink-0">
             <NotificationMenu />
+
             <Link
               to="/profile"
               className="flex items-center gap-2.5 pl-2 border-l border-[#E2E8E4] hover:opacity-85 transition-opacity"
             >
               <div className="w-8 h-8 rounded-lg bg-[#166534] text-white text-xs font-semibold flex items-center justify-center uppercase">
-                {(user?.fullName || 'U').slice(0, 2)}
+                {displayInitials}
               </div>
+
               <div className="hidden sm:block text-left">
                 <p className="text-sm font-medium text-[#1F2937] leading-tight truncate max-w-[140px]">
-                  {user?.fullName}
+                  {displayName}
                 </p>
+
                 <p className="text-xs text-[#6B7280] leading-tight truncate max-w-[140px]">
-                  {user?.organizationName || user?.city || formatStatusLabel(user?.role)}
+                  {user?.organizationName ||
+                    user?.city ||
+                    formatStatusLabel(user?.role)}
                 </p>
               </div>
             </Link>

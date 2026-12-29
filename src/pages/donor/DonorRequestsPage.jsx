@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { requestService } from '../../services/donorService.js';
@@ -85,23 +86,27 @@ export default function DonorRequestsPage() {
                     <span aria-hidden="true">·</span>
                     <span className="tabular-nums">{formatDateTime(r.createdAt)}</span>
                   </div>
+
                   <h2 className="text-base font-semibold text-[#1F2937]">
                     {r.donation?.title || 'Donation Listing'}
                   </h2>
+
                   <p className="text-sm text-[#4B5563]">
                     Requested by{' '}
                     <span className="font-medium text-[#1F2937]">
-                      {r.receiver?.fullName || 'Receiver'}
+                      {r.receiver?.name || 'Receiver'}
                     </span>
                     {r.receiver?.organizationName ? ` · ${r.receiver.organizationName}` : ''}
                     {r.receiver?.phone ? ` · ${r.receiver.phone}` : ''}
                   </p>
+
                   <p className="text-sm text-[#4B5563] tabular-nums">
                     Requested quantity:{' '}
                     <span className="font-semibold text-[#1F2937]">
                       {r.requestedQuantity} {r.donation?.unit || ''}
                     </span>
                   </p>
+
                   {r.message && (
                     <p className="mt-2 text-sm text-[#4B5563] bg-[#F8FAF9] border border-[#EEF2EF] rounded-lg px-3.5 py-2.5 leading-relaxed">
                       “{r.message}”
@@ -120,6 +125,7 @@ export default function DonorRequestsPage() {
                       >
                         {busyId === `${r._id}:accept` ? 'Accepting...' : 'Accept'}
                       </button>
+
                       <button
                         type="button"
                         disabled={Boolean(busyId)}
@@ -130,6 +136,7 @@ export default function DonorRequestsPage() {
                       </button>
                     </>
                   )}
+
                   {r.status === 'accepted' && (
                     <button
                       type="button"

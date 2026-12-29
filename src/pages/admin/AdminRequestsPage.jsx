@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useState } from 'react';
 import { adminService } from '../../services/appServices.js';
 import { EmptyState, ErrorBanner, PageLoader } from '../../components/common/LoadingState.jsx';
@@ -45,7 +46,10 @@ export default function AdminRequestsPage() {
       </div>
 
       {requests.length === 0 ? (
-        <EmptyState title="No requests found" description="Donation requests will appear here once submitted." />
+        <EmptyState
+          title="No requests found"
+          description="Donation requests will appear here once submitted."
+        />
       ) : (
         <div className="bg-white rounded-xl border border-[#E2E8E4] overflow-hidden">
           <div className="overflow-x-auto">
@@ -67,10 +71,10 @@ export default function AdminRequestsPage() {
                       {r.donation?.title || 'Donation'}
                     </td>
                     <td className="py-3 px-4 text-[#4B5563]">
-                      {r.receiver?.organizationName || r.receiver?.fullName || '—'}
+                      {r.receiver?.organizationName || r.receiver?.name || '—'}
                     </td>
                     <td className="py-3 px-4 text-[#4B5563]">
-                      {r.donor?.organizationName || r.donor?.fullName || '—'}
+                      {r.donor?.organizationName || r.donor?.name || '—'}
                     </td>
                     <td className="py-3 px-4 text-right tabular-nums text-[#1F2937] whitespace-nowrap">
                       {r.requestedQuantity} {r.donation?.unit || ''}
