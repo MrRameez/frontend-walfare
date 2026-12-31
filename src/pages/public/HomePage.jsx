@@ -58,7 +58,7 @@ export default function HomePage() {
   const statItems = stats
     ? [
         { label: 'Total Donations Logged', value: stats.totalDonations ?? 0 },
-        { label: 'Available Listings Now', value: stats.activeDonations ?? 0 },
+        { label: 'Available Listings Now', value: stats.availableDonations ?? 0 },
         { label: 'Completed Pickups', value: stats.completedDonations ?? 0 },
         { label: 'Partner Donors & NGOs', value: (stats.totalDonors ?? 0) + (stats.totalReceivers ?? 0) },
       ]
@@ -326,10 +326,10 @@ export default function HomePage() {
                   “{rev.comment}”
                 </blockquote>
                 <figcaption className="mt-5 pt-4 border-t border-[#F0F4F1]">
-                  <p className="text-sm font-semibold text-[#1F2937]">{rev.receiverName}</p>
+                  <p className="text-sm font-semibold text-[#1F2937]">{rev.receiver?.name || 'Verified Receiver'}</p>
                   <p className="text-xs text-[#6B7280] mt-0.5">
-                    {rev.organizationName || 'Verified Receiver'}
-                    {rev.donorOrganization ? ` · Pickup from ${rev.donorOrganization}` : ''}
+                    {rev.receiver?.organizationName || 'Verified Receiver'}
+                    {rev.donor?.organizationName ? ` · Pickup from ${rev.donor.organizationName}` : ''}
                   </p>
                 </figcaption>
               </figure>

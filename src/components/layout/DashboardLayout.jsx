@@ -63,16 +63,29 @@ export default function DashboardLayout() {
   const navigate = useNavigate();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   const navItems = getNavItems(user?.role);
 
   const handleLogout = async () => {
+    // Prevent multiple logout requests.
+    if (loggingOut) return;
+
+    setLoggingOut(true);
+
     try {
       await logout();
+
       toast.success('Signed out successfully');
-      navigate('/login');
+      navigate('/login', { replace: true });
     } catch (err) {
-      toast.error('Could not sign out. Please try again.');
+      toast.error(
+        err?.response?.data?.message ||
+          'Could not sign out. Please try again.'
+      );
+    } finally {
+      // Re-enable the button after the API response.
+      setLoggingOut(false);
     }
   };
 
@@ -140,10 +153,16 @@ export default function DashboardLayout() {
         <button
           type="button"
           onClick={handleLogout}
-          className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-red-700 hover:bg-red-50 transition-colors"
+          disabled={loggingOut}
+          aria-busy={loggingOut}
+          className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-red-700 transition-colors ${
+            loggingOut
+              ? 'opacity-50 cursor-not-allowed'
+              : 'hover:bg-red-50'
+          }`}
         >
           <LogOut className="w-4 h-4 shrink-0" />
-          <span>Sign Out</span>
+          <span>{loggingOut ? 'Signing out...' : 'Sign Out'}</span>
         </button>
       </div>
     </div>

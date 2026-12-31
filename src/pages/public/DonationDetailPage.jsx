@@ -71,7 +71,7 @@ export default function DonationDetailPage() {
 
     const qty = Number(requestedQuantity);
 
-    if (!Number.isFinite(qty) || qty <= 0) {
+    if (!Number.isInteger(qty) || qty <= 0) {
       toast.error('Enter a valid requested quantity.');
       return;
     }
@@ -119,9 +119,10 @@ export default function DonationDetailPage() {
 
   const deadline = getDeadlineSummary(donation.pickupDeadline);
 
+  const normalizedStatus = String(donation.status || '').toLowerCase();
   const canRequest =
-    (donation.status === 'available' || donation.status === 'requested') &&
-    donation.quantity > 0;
+    (normalizedStatus === 'available' || normalizedStatus === 'requested') &&
+    Number(donation.quantity) > 0;
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
@@ -287,6 +288,7 @@ export default function DonationDetailPage() {
                       id="req-qty"
                       type="number"
                       min="1"
+                      step="1"
                       max={donation.quantity}
                       value={requestedQuantity}
                       onChange={(e) => setRequestedQuantity(e.target.value)}

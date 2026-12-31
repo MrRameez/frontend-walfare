@@ -107,7 +107,9 @@ export default function DonorDonationFormPage() {
     const localErrors = {};
     if (form.title.trim().length < 3) localErrors.title = 'Title must be at least 3 characters.';
     if (form.description.trim().length < 10) localErrors.description = 'Description must be at least 10 characters.';
-    if (!Number.isFinite(Number(form.quantity)) || Number(form.quantity) <= 0) localErrors.quantity = 'Enter a quantity greater than 0.';
+    if (!Number.isInteger(Number(form.quantity)) || Number(form.quantity) <= 0 || Number(form.quantity) > 10000) {
+      localErrors.quantity = 'Enter a whole-number quantity between 1 and 10,000.';
+    }
     if (form.pickupAddress.trim().length < 4) localErrors.pickupAddress = 'Pickup address is required.';
     if (form.city.trim().length < 2) localErrors.city = 'City is required.';
     if (!form.pickupDeadline) localErrors.pickupDeadline = 'Pickup deadline is required.';
@@ -121,10 +123,10 @@ export default function DonorDonationFormPage() {
       title: form.title.trim(),
       category: form.category,
       description: form.description.trim(),
-      quantity: Number(form.quantity),
+      quantity: Number.parseInt(form.quantity, 10),
       unit: form.unit,
       foodType: form.foodType,
-      imageUrl: form.imageUrl.trim(),
+      image: form.imageUrl.trim(),
       pickupAddress: form.pickupAddress.trim(),
       city: form.city.trim(),
       pickupDeadline: new Date(form.pickupDeadline).toISOString(),
@@ -237,7 +239,7 @@ export default function DonorDonationFormPage() {
               name="quantity"
               type="number"
               min="1"
-              step="any"
+              step="1"
               value={form.quantity}
               onChange={handleChange}
               placeholder="25"
